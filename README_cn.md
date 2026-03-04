@@ -3,6 +3,8 @@
 *[Read this in English](README.md)*
 **Zen Glance** 是一款强大的 Chrome/Edge 浏览器扩展，它模仿了 Zen 浏览器中优雅的 "Glance"（一瞥）功能。只需一个简单的快捷键（macOS 上为 **⌘(Cmd) + Click**，Windows 上为 **Ctrl + Click**），您就可以在不需要切换标签页的情况下，以一个漂亮的悬浮面板瞬间预览任何网页链接。
 
+![Zen Glance 运行截图](screenshot.png)
+
 ## 功能 ✨
 
 - **即时预览**：通过 Cmd+Click (或 Ctrl+Click) 任何链接，即可在一个悬浮的 Iframe 窗口中预览。

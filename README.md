@@ -3,6 +3,8 @@
 *[Read this in Chinese/中文版](README_cn.md)*
 **Zen Glance** is a powerful Chrome/Edge extension that mimics the elegant "Glance" feature from the Zen Browser. With a simple keyboard shortcut (**⌘(Cmd) + Click** on macOS or **Ctrl + Click** on Windows), you can instantly preview any webpage link in a beautiful, floating overlay panel without switching tabs.
 
+![Zen Glance Screenshot](screenshot.png)
+
 ## Features ✨
 
 - **Instant Previews**: Cmd+Click (or Ctrl+Click) any link to preview it in a floating Iframe window.
