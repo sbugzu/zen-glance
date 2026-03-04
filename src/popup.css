@@ -1,0 +1,194 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap');
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    min-width: 300px;
+    background: #0f0f13;
+    color: #e2e2e7;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+.popup-root {
+    display: flex;
+    flex-direction: column;
+    min-height: 100%;
+}
+
+/* ── Header ───────────────────────────────────────────── */
+.popup-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 18px 18px 16px;
+    background: linear-gradient(135deg, rgba(124, 111, 247, 0.12), rgba(96, 165, 250, 0.08));
+    border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+.popup-logo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+    background: rgba(124, 111, 247, 0.14);
+    border: 1px solid rgba(124, 111, 247, 0.25);
+    flex-shrink: 0;
+}
+
+.popup-title-group {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.popup-title {
+    font-size: 16px;
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    color: #f0f0f5;
+}
+
+.popup-subtitle {
+    font-size: 11.5px;
+    color: #6e6e7a;
+}
+
+/* ── Body ─────────────────────────────────────────────── */
+.popup-body {
+    padding: 14px 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.popup-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 12px 14px;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.07);
+    border-radius: 10px;
+}
+
+.popup-row-text {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.popup-row-label {
+    font-size: 13.5px;
+    font-weight: 500;
+    color: #dddde7;
+}
+
+.popup-row-desc {
+    font-size: 11px;
+    color: #6e6e7a;
+}
+
+/* ── Toggle ───────────────────────────────────────────── */
+.toggle {
+    position: relative;
+    width: 42px;
+    height: 24px;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    flex-shrink: 0;
+    transition: background 0.2s ease;
+    padding: 0;
+}
+
+.toggle.on {
+    background: linear-gradient(135deg, #7c6ff7, #60a5fa);
+}
+
+.toggle.off {
+    background: rgba(255, 255, 255, 0.1);
+}
+
+.toggle:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.toggle-thumb {
+    position: absolute;
+    top: 3px;
+    left: 3px;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: #fff;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.3);
+    transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+    display: block;
+}
+
+.toggle.on .toggle-thumb {
+    transform: translateX(18px);
+}
+
+.popup-divider {
+    height: 1px;
+    background: rgba(255, 255, 255, 0.06);
+}
+
+/* ── Tip ──────────────────────────────────────────────── */
+.popup-tip {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    padding: 10px 12px;
+    background: rgba(124, 111, 247, 0.07);
+    border: 1px solid rgba(124, 111, 247, 0.15);
+    border-radius: 8px;
+    font-size: 11.5px;
+    color: #8080a0;
+    line-height: 1.55;
+}
+
+.popup-tip-icon {
+    flex-shrink: 0;
+    margin-top: 1px;
+    font-size: 13px;
+}
+
+.popup-tip strong {
+    color: #a99ef8;
+    font-weight: 600;
+}
+
+.popup-tip kbd {
+    display: inline-flex;
+    align-items: center;
+    padding: 1px 5px;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 4px;
+    background: rgba(255, 255, 255, 0.07);
+    font-size: 10.5px;
+    font-family: inherit;
+    color: #a0a0b8;
+    line-height: 1.5;
+}
+
+/* ── Footer ───────────────────────────────────────────── */
+.popup-footer {
+    padding: 10px 18px;
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+    font-size: 10.5px;
+    color: #3a3a4a;
+    text-align: center;
+    margin-top: auto;
+}
