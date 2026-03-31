@@ -1,7 +1,7 @@
 {
   "name": "zen-glance",
   "displayName": "Zen Glance",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "Preview any link in an elegant overlay — like Zen Browser's Glance feature.",
   "author": "zen-glance",
   "license": "MIT",

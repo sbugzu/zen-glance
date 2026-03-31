@@ -115,28 +115,27 @@ if (window !== window.top) {
         }
     }, true) // <-- MUST BE TRUE (Capture phase) to beat SPA click handlers!
 
-    // Also forward Escape keypresses to the parent so they can close the glance panel
-    // even if the focus is trapped inside the iframe.
+    // Also forward Escape and Refresh keypresses to the parent
     window.addEventListener("keydown", (e: KeyboardEvent) => {
         if (e.key === "Escape") {
             try {
                 window.parent.postMessage({ type: "GLANCE_CLOSE_REQUEST" }, "*")
             } catch { }
+        } else if (((e.key === "r" || e.key === "R") && (e.metaKey || e.ctrlKey)) || e.key === "F5") {
+            e.preventDefault()
+            e.stopPropagation()
+            try {
+                window.parent.postMessage({ type: "GLANCE_REFRESH_REQUEST" }, "*")
+            } catch { }
         }
     }, true)
 
-    // Neutralize trackpad swipe-back/forward within the iframe bounds so that a user
-    // browsing deep inside the Glance panel doesn't accidentally pop the parent Github page.
-    window.addEventListener("wheel", (e: WheelEvent) => {
-        // A horizontal swipe (deltaX) typically triggers browser navigation 
-        // when scrolling beyond the left/right boundaries of the document.
-        if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) {
-            const isAtLeftEdge = window.scrollX === 0
-            const isAtRightEdge = window.scrollX + window.innerWidth >= document.documentElement.scrollWidth
-
-            if ((e.deltaX < 0 && isAtLeftEdge) || (e.deltaX > 0 && isAtRightEdge)) {
-                e.preventDefault()
-            }
+    // Handle back/forward navigation from the container
+    window.addEventListener("message", (e: MessageEvent) => {
+        if (e.data?.type === "GLANCE_BACK") {
+            try { history.back() } catch { }
+        } else if (e.data?.type === "GLANCE_FORWARD") {
+            try { history.forward() } catch { }
         }
-    }, { passive: false, capture: true })
+    })
 }

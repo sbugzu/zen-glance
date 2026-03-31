@@ -18,6 +18,8 @@ export default function ProxyPage() {
             // Only forward if it comes from our nested iframe to avoid infinite loops
             if (e.source === iframeRef.current?.contentWindow) {
                 window.parent.postMessage(e.data, "*")
+            } else if (e.source === window.parent && (e.data?.type === "GLANCE_BACK" || e.data?.type === "GLANCE_FORWARD")) {
+                iframeRef.current?.contentWindow?.postMessage(e.data, "*")
             }
         }
         window.addEventListener("message", onMessage)

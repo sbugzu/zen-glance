@@ -139,6 +139,7 @@
   flex-direction: column;
   gap: 1px;
   overflow: hidden;
+  cursor: pointer;
 }
 
 .glance-page-title {

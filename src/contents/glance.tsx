@@ -189,6 +189,17 @@ function GlancePanel() {
                 }
             } else if (e.data.type === "GLANCE_CLOSE_REQUEST") {
                 requestClose()
+            } else if (e.data.type === "GLANCE_REFRESH_REQUEST") {
+                setLoading(true)
+                setIframeError(false)
+                if (iframeRef.current) {
+                    const temp = iframeRef.current.src
+                    if (!temp || temp === "about:blank") return
+                    iframeRef.current.src = "about:blank"
+                    setTimeout(() => {
+                        if (iframeRef.current) iframeRef.current.src = temp
+                    }, 50)
+                }
             }
         }
 
@@ -267,13 +278,28 @@ function GlancePanel() {
         document.addEventListener("click", onClick, true)
         return () => document.removeEventListener("click", onClick, true)
     }, [enabled])
-    // ── Escape key ──────────────────────────────────────────────────────────────
+    // ── Shortcuts: Escape & Refresh ─────────────────────────────────────────────
     useEffect(() => {
         if (!state.visible) return
         const onKey = (e: KeyboardEvent) => {
             if (e.key === "Escape") {
                 e.preventDefault()
                 requestClose()
+            } else if (((e.key === "r" || e.key === "R") && (e.metaKey || e.ctrlKey)) || e.key === "F5") {
+                // When glance is open, refresh intercepts the browser reload 
+                // and just reloads the glance iframe instead.
+                e.preventDefault()
+                e.stopPropagation()
+                setLoading(true)
+                setIframeError(false)
+                if (iframeRef.current) {
+                    const temp = iframeRef.current.src
+                    if (!temp || temp === "about:blank") return
+                    iframeRef.current.src = "about:blank"
+                    setTimeout(() => {
+                        if (iframeRef.current) iframeRef.current.src = temp
+                    }, 50)
+                }
             }
         }
         window.addEventListener("keydown", onKey, true)
@@ -463,18 +489,72 @@ function GlancePanel() {
                         )}
                     </div>
 
-                    <div className="glance-title-group">
+                    <div 
+                        className="glance-title-group"
+                        title="Click to copy link"
+                        onClick={(e) => {
+                            e.preventDefault();
+                            if (displayUrl) {
+                                navigator.clipboard.writeText(displayUrl);
+                                const originalTitle = pageTitle;
+                                setPageTitle("Copied!");
+                                setTimeout(() => {
+                                    setPageTitle(prev => prev === "Copied!" ? originalTitle : prev);
+                                }, 1500);
+                            }
+                        }}
+                    >
                         {pageTitle ? (
-                            <span className="glance-page-title" title={pageTitle}>{pageTitle}</span>
+                            <span className="glance-page-title">{pageTitle}</span>
                         ) : (
-                            <span className="glance-host" title={displayUrl}>{displayHost}</span>
+                            <span className="glance-host">{displayHost}</span>
                         )}
-                        <span className="glance-url-bar" title={displayUrl}>
+                        <span className="glance-url-bar">
                             {displayHost}{displayPath !== "/" ? displayPath : ""}
                         </span>
                     </div>
 
                     <div className="glance-actions">
+                        <button className="glance-btn" title="Go back" onClick={(e) => {
+                            e.preventDefault()
+                            if (iframeRef.current?.contentWindow) {
+                                iframeRef.current.contentWindow.postMessage({ type: "GLANCE_BACK" }, "*")
+                            }
+                        }} aria-label="Go back">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+                                <line x1="19" y1="12" x2="5" y2="12" />
+                                <polyline points="12 19 5 12 12 5" />
+                            </svg>
+                        </button>
+                        <button className="glance-btn" title="Go forward" onClick={(e) => {
+                            e.preventDefault()
+                            if (iframeRef.current?.contentWindow) {
+                                iframeRef.current.contentWindow.postMessage({ type: "GLANCE_FORWARD" }, "*")
+                            }
+                        }} aria-label="Go forward">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+                                <line x1="5" y1="12" x2="19" y2="12" />
+                                <polyline points="12 5 19 12 12 19" />
+                            </svg>
+                        </button>
+                        <button className="glance-btn" title="Refresh preview" onClick={(e) => {
+                            e.preventDefault()
+                            setLoading(true)
+                            setIframeError(false)
+                            if (iframeRef.current) {
+                                const temp = iframeRef.current.src
+                                if (!temp || temp === "about:blank") return
+                                iframeRef.current.src = "about:blank"
+                                setTimeout(() => {
+                                    if (iframeRef.current) iframeRef.current.src = temp
+                                }, 50)
+                            }
+                        }} aria-label="Refresh preview">
+                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+                                <polyline points="23 4 23 10 17 10" />
+                                <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10" />
+                            </svg>
+                        </button>
                         <button className="glance-btn" title="Open in new tab" onClick={openInNewTab} aria-label="Open in new tab">
                             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
                                 <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6" />
